@@ -16,4 +16,18 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
-        value: http://localhost:5173,*.vercel.app
+        value: http://localhost:5173,*.vercel.app,*.onrender.com
+  - type: web
+    name: krikbuzz-live-site
+    runtime: static
+    buildCommand: npm install && npm run build --workspace client
+    staticPublishPath: client/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://krikbuzz-live-api-jhxf.onrender.com
+      - key: VITE_WS_URL
+        value: wss://krikbuzz-live-api-jhxf.onrender.com

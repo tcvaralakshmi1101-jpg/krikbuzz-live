@@ -8,8 +8,11 @@ const app = express();
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((origin) => origin.trim());
 const originAllowed = (origin) => {
   if (!origin || allowedOrigins.includes(origin)) return true;
-  if (allowedOrigins.includes('*.vercel.app')) {
-    try { return new URL(origin).hostname.endsWith('.vercel.app'); }
+  if (allowedOrigins.some((allowed) => allowed.startsWith('*.'))) {
+    try {
+      const hostname = new URL(origin).hostname;
+      return allowedOrigins.some((allowed) => allowed.startsWith('*.') && hostname.endsWith(allowed.slice(1)));
+    }
     catch (_error) { return false; }
   }
   return false;

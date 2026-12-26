@@ -100,7 +100,7 @@ Connect the repository to Vercel with the repository root as the project root; `
 
 ### Render (backend)
 
-The included `render.yaml` uses Render's free web-service plan so initial deployment does not require the paid instance or persistent disk. Set `JWT_SECRET`, `CLIENT_URL` (the Vercel site origin), and optional Gemini/admin secrets in Render’s environment settings. Confirm the health check at `/api/health` and use `wss://<render-host>/ws` from the client. **Free instances use an ephemeral filesystem and may spin down after inactivity; the SQLite demo data can reset after restarts/redeploys and the simulator pauses while the service is asleep.** For durable data and an always-running feed, upgrade the service and attach a persistent disk, then set `DATABASE_PATH=/var/data/krikbuzz.db`.
+The included `render.yaml` defines both a free backend web service and a free static frontend. Set `JWT_SECRET`, and add optional Gemini/admin secrets in Render’s environment settings. The frontend build receives the backend API and `wss://` URLs from the Blueprint. Confirm the backend health check at `/api/health`. **Free web instances use an ephemeral filesystem and may spin down after inactivity; the SQLite demo data can reset after restarts/redeploys and the simulator pauses while the service is asleep.** For durable data and an always-running feed, upgrade the backend service and attach a persistent disk, then set `DATABASE_PATH=/var/data/krikbuzz.db`.
 
 ## Current limitations
 
