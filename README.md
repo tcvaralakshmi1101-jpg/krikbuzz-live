@@ -108,5 +108,10 @@ The included `render.yaml` defines both a free backend web service and a free st
 - Gemini is optional. With no key, AI commentary uses local templates, chat uses a local keyword safety fallback, and Q&A returns verified database answers directly.
 - The demo match intentionally continues by starting a new innings after a completed innings so the live feed remains active.
 - On the free Render plan the database is intentionally ephemeral; persistent storage requires a paid disk.
-- ## 🚀 Live Demo
-[Click here to view the live project](https://your-deployment-link.com)
+-## 🚀 Live Demo
+
+**KrikBuzz Live – Cricket Live Score Website**
+
+🌐 **Live Website:** [Click Here to View KrikBuzz Live](https://krikbuzz-live-site.onrender.com)
+
+
