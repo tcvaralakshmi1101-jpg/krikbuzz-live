@@ -6,9 +6,17 @@ const apiRoutes = require('./routes/api.routes');
 
 const app = express();
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((origin) => origin.trim());
+const originAllowed = (origin) => {
+  if (!origin || allowedOrigins.includes(origin)) return true;
+  if (allowedOrigins.includes('*.vercel.app')) {
+    try { return new URL(origin).hostname.endsWith('.vercel.app'); }
+    catch (_error) { return false; }
+  }
+  return false;
+};
 app.disable('x-powered-by');
 app.use(cors({ origin(origin, callback) {
-  if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+  if (originAllowed(origin)) return callback(null, true);
   return callback(new Error('Origin is not allowed by CORS.'));
 } }));
 app.use(express.json({ limit: '32kb' }));
