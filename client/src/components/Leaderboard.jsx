@@ -1,0 +1,6 @@
+import { Medal, Trophy } from 'lucide-react';
+export default function Leaderboard({ rankings = [] }) {
+  return <section className="panel"><div className="mb-5 flex items-center gap-3"><span className="icon-tile"><Trophy size={19} /></span><div><p className="eyebrow">Fan standings</p><h2 className="section-title">Leaderboard</h2></div></div>
+    {!rankings.length ? <p className="py-6 text-sm text-slate-500">No predictions have been scored yet. Be first to play.</p> : <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead className="text-xs uppercase tracking-wider text-slate-500"><tr><th className="py-3">Rank</th><th>Name</th><th>Correct</th><th className="text-right">Points</th></tr></thead><tbody className="divide-y divide-slate-800">{rankings.map((row, i) => <tr key={row.userId}><td className="py-4 font-bold text-slate-400">{i < 3 ? <Medal size={17} className={i === 0 ? 'text-amber-300' : 'text-slate-500'} /> : `#${i + 1}`}</td><td className="font-semibold text-white">{row.name}</td><td className="text-slate-400">{row.correctPredictions || 0}/{row.totalPredictions || 0}</td><td className="text-right font-black text-emerald-300">{row.totalPoints || 0}</td></tr>)}</tbody></table></div>}
+  </section>;
+}

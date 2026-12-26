@@ -1,0 +1,20 @@
+const express = require('express');
+const auth = require('../middleware/auth');
+const authRoutes = require('./auth.routes');
+const matchRoutes = require('./match.routes');
+const adminRoutes = require('./admin.routes');
+const profile = require('../controllers/profile.controller');
+const jwt = require('jsonwebtoken');
+const db = require('../../database/db');
+const router = express.Router();
+router.get('/health', (_req, res) => res.json({ status: 'ok' }));
+router.get('/ws-token', (req, res) => {
+	const matchId = typeof req.query.matchId === 'string' ? req.query.matchId : 'demo';
+	if (!db.prepare('SELECT id FROM matches WHERE id = ?').get(matchId)) return res.status(404).json({ error: 'Match not found.' });
+	res.json({ token: jwt.sign({ scope: 'match:read', matchId }, process.env.JWT_SECRET, { expiresIn: '15m' }) });
+});
+router.use('/auth', authRoutes);
+router.get('/profile', auth, profile.me);
+router.use('/matches', matchRoutes);
+router.use('/admin', adminRoutes);
+module.exports = router;
