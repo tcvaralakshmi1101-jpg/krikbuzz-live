@@ -100,10 +100,11 @@ Connect the repository to Vercel with the repository root as the project root; `
 
 ### Render (backend)
 
-Use the included `render.yaml` blueprint. It runs the Node server and mounts a persistent disk at `/var/data`; `DATABASE_PATH=/var/data/krikbuzz.db` keeps the SQLite database across deploys. Configure `JWT_SECRET`, `CLIENT_URL` (the Vercel site origin), and optional Gemini/admin secrets in Render’s environment settings. Confirm the health check at `/api/health` and use `wss://<render-host>/ws` from the client. A single persistent backend instance is recommended for SQLite and the in-process simulator.
+The included `render.yaml` uses Render's free web-service plan so initial deployment does not require the paid instance or persistent disk. Set `JWT_SECRET`, `CLIENT_URL` (the Vercel site origin), and optional Gemini/admin secrets in Render’s environment settings. Confirm the health check at `/api/health` and use `wss://<render-host>/ws` from the client. **Free instances use an ephemeral filesystem and may spin down after inactivity; the SQLite demo data can reset after restarts/redeploys and the simulator pauses while the service is asleep.** For durable data and an always-running feed, upgrade the service and attach a persistent disk, then set `DATABASE_PATH=/var/data/krikbuzz.db`.
 
 ## Current limitations
 
 - The simulator uses deterministic rules with randomized ball outcomes; it is a demo match, not a real-world fixture feed.
 - Gemini is optional. With no key, AI commentary uses local templates, chat uses a local keyword safety fallback, and Q&A returns verified database answers directly.
 - The demo match intentionally continues by starting a new innings after a completed innings so the live feed remains active.
+- On the free Render plan the database is intentionally ephemeral; persistent storage requires a paid disk.

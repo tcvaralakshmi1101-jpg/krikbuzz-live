@@ -2,21 +2,17 @@ services:
   - type: web
     name: krikbuzz-live-api
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm run start --workspace server
     healthCheckPath: /api/health
-    disk:
-      name: krikbuzz-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22.24.0
       - key: NODE_ENV
         value: production
       - key: DATABASE_PATH
-        value: /var/data/krikbuzz.db
+        value: ./database/krikbuzz.db
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_URL
